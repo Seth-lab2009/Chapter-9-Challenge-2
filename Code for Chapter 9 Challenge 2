@@ -17,6 +17,13 @@ int main()
     cout << "How many test scores would you like to enter? ";
     cin >> numScores;
 
+    // Validate input
+    if (numScores <= 0)
+    {
+        cout << "Invalid number of scores." << endl;
+        return 1;
+    }
+
     // Dynamically allocate array
     double* scores = new double[numScores];
 
@@ -45,6 +52,13 @@ void getScores(double* scores, int size)
     {
         cout << "Enter test score #" << (i + 1) << ": ";
         cin >> *(scores + i);
+
+        // Validate score
+        while (*(scores + i) < 0)
+        {
+            cout << "Score cannot be negative. Re-enter: ";
+            cin >> *(scores + i);
+        }
     }
 }
 
