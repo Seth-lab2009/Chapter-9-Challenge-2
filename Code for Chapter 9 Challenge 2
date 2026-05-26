@@ -1,0 +1,97 @@
+#include <iostream>
+#include <iomanip>
+
+using namespace std;
+
+// Function prototypes
+void getScores(double*, int);
+void sortScores(double*, int);
+double calcAverage(double*, int);
+void displayScores(double*, int, double);
+
+int main()
+{
+    int numScores;
+
+    // Get number of test scores
+    cout << "How many test scores would you like to enter? ";
+    cin >> numScores;
+
+    // Dynamically allocate array
+    double* scores = new double[numScores];
+
+    // Get scores from user
+    getScores(scores, numScores);
+
+    // Sort scores
+    sortScores(scores, numScores);
+
+    // Calculate average
+    double average = calcAverage(scores, numScores);
+
+    // Display results
+    displayScores(scores, numScores, average);
+
+    // Free allocated memory
+    delete[] scores;
+
+    return 0;
+}
+
+// Function to get test scores
+void getScores(double* scores, int size)
+{
+    for (int i = 0; i < size; i++)
+    {
+        cout << "Enter test score #" << (i + 1) << ": ";
+        cin >> *(scores + i);
+    }
+}
+
+// Function to sort scores in ascending order
+void sortScores(double* scores, int size)
+{
+    double temp;
+
+    for (int i = 0; i < size - 1; i++)
+    {
+        for (int j = i + 1; j < size; j++)
+        {
+            if (*(scores + i) > *(scores + j))
+            {
+                temp = *(scores + i);
+                *(scores + i) = *(scores + j);
+                *(scores + j) = temp;
+            }
+        }
+    }
+}
+
+// Function to calculate average score
+double calcAverage(double* scores, int size)
+{
+    double total = 0;
+
+    for (int i = 0; i < size; i++)
+    {
+        total += *(scores + i);
+    }
+
+    return total / size;
+}
+
+// Function to display sorted scores and average
+void displayScores(double* scores, int size, double average)
+{
+    cout << "\n===== Sorted Test Scores =====\n";
+
+    for (int i = 0; i < size; i++)
+    {
+        cout << fixed << setprecision(2)
+             << *(scores + i) << endl;
+    }
+
+    cout << "\nAverage Score: "
+         << fixed << setprecision(2)
+         << average << endl;
+}
